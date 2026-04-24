@@ -1,0 +1,23 @@
+.env
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+
+# ChromaDB data (persisted on server, not in git)
+chromadb/*
+!chromadb/.gitkeep
+
+# Uploaded documents (persisted on server)
+documents/uploads/*
+!documents/uploads/.gitkeep
+documents/feedback/*
+!documents/feedback/.gitkeep
+
+# Python virtualenv
+venv/
+.venv/
+env/
+
+# Sentence-transformers model cache
+.cache/

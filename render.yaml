@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: approval-notes
+    runtime: python
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: REVIEWER_PASSWORD
+        sync: false
+      - key: DATA_DIR
+        value: /data
+    disk:
+      name: approval-notes-data
+      mountPath: /data
+      sizeGB: 1
